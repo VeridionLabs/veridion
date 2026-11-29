@@ -1,0 +1,12 @@
+{
+  "name": "@veridion/upgrade-proxy",
+  "version": "1.0.0",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "dependencies": {
+    "@veridion/scanner-types": "^1.0.0"
+  },
+  "devDependencies": {
+    "vitest": "^0.10.0"
+  }
+}

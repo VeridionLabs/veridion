@@ -1,5 +1,6 @@
 import { logger } from '@veridion/logger';
 import type { AnalysisContext, IRulePlugin, PluginMetadata } from '@veridion/scanner-types';
+import { UpgradeProxyPlugin } from '../plugins/upgrade-proxy/src/index';
 export class PluginRegistry {
   private plugins = new Map<string, IRulePlugin>();
 
@@ -15,7 +16,8 @@ export class PluginRegistry {
   }
 
   registerAll(plugins: IRulePlugin[]): void {
-    for (const plugin of plugins) {
+    const allPlugins = [...plugins, new UpgradeProxyPlugin()];
+    for (const plugin of allPlugins) {
       this.register(plugin);
     }
   }
